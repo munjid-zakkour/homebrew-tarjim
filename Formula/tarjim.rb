@@ -3,8 +3,8 @@ class Tarjim < Formula
 
   desc "Arabic-first video + subtitle downloader (CLI, TUI and local Web UI)"
   homepage "https://github.com/munjid-zakkour/tarjim"
-  url "https://files.pythonhosted.org/packages/87/43/cec114aed5a0cacf5b7b02e7ae7129900a7925dc4d3e9ee048dc2a7588c2/tarjim-2.0.0rc1.tar.gz"
-  sha256 "3b83433b14baf361d9507d0cedf4d9d630c0e94257aac10c635a7e4e73732ed0"
+  url "https://files.pythonhosted.org/packages/55/86/5a631edc222cc42cfc9a32f64bbd8818690414bc92d630564a70d1ac5009/tarjim-2.0.0rc2.tar.gz"
+  sha256 "895a57dd871f90fbf14cacb013d925c2eb4882af0a3e059817a164c89ddc5972"
   license "Apache-2.0"
 
   depends_on "ffmpeg"
