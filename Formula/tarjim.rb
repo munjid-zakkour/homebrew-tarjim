@@ -3,8 +3,8 @@ class Tarjim < Formula
 
   desc "Arabic-first video + subtitle downloader (CLI, TUI and local Web UI)"
   homepage "https://github.com/munjid-zakkour/tarjim"
-  url "https://files.pythonhosted.org/packages/55/86/5a631edc222cc42cfc9a32f64bbd8818690414bc92d630564a70d1ac5009/tarjim-2.0.0rc2.tar.gz"
-  sha256 "895a57dd871f90fbf14cacb013d925c2eb4882af0a3e059817a164c89ddc5972"
+  url "https://files.pythonhosted.org/packages/76/5d/bb682b4a2ed2675701433e09ebab22924ca67057c90b555e89aa3bca9b09/tarjim-2.0.0.tar.gz"
+  sha256 "fb4d171f940c97b3948b29d8fd880301cb381c9889daf8898731777ad10ddaa9"
   license "Apache-2.0"
 
   depends_on "ffmpeg"
@@ -50,6 +50,11 @@ class Tarjim < Formula
   resource "rich" do
     url "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz"
     sha256 "edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36"
+  end
+
+  resource "send2trash" do
+    url "https://files.pythonhosted.org/packages/aa/9c/41c11853a5fb67b4639993a628182d326ffe4327eb28a125d202fb49950f/send2trash-2.2.0.tar.gz"
+    sha256 "e0ac412073f7984288908d9d8b8d13c82be69a615bb513d948fa2f053447970a"
   end
 
   resource "shellingham" do
