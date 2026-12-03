@@ -23,12 +23,10 @@ jobs:
 
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@main
+        # setup-homebrew auto-taps this checkout as ${owner}/tarjim
 
-      - name: Tap this repo from the checkout
-        run: |
-          TAP="${{ github.repository_owner }}/tarjim"
-          brew tap "$TAP" "$PWD"
-          brew trust "$TAP" || true   # allow this personal tap's Ruby to load
+      - name: Trust this tap
+        run: brew trust "${{ github.repository_owner }}/tarjim" || true
 
       - name: Audit formula
         run: brew audit --strict --online "${{ github.repository_owner }}/tarjim/tarjim"
