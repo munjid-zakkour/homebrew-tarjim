@@ -1,0 +1,40 @@
+name: CI
+
+# Build-test the formula on GitHub-hosted runners (macOS + Linux) — audit,
+# install from source (resolves every resource), and run the formula's test.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@master
+
+      - name: Tap this repo from the checkout
+        run: |
+          TAP="${{ github.repository_owner }}/tarjim"
+          brew tap "$TAP" "$PWD"
+          brew trust "$TAP" || true   # allow this personal tap's Ruby to load
+
+      - name: Audit formula
+        run: brew audit --strict --online "${{ github.repository_owner }}/tarjim/tarjim"
+
+      - name: Install (build from source)
+        run: brew install --build-from-source --verbose "${{ github.repository_owner }}/tarjim/tarjim"
+
+      - name: Run the formula test
+        run: brew test "${{ github.repository_owner }}/tarjim/tarjim"
